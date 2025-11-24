@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>New Tab</title>
+  <link rel="stylesheet" href="welcome.css">
+  <meta name="color-scheme" content="dark">
+</head>
+<body>
+  <div id="particles" aria-hidden="true"></div>
+
+  <main class="dashboard" role="main">
+    <header class="hero" role="banner">
+      <div id="clock" class="clock" aria-live="polite">00:00</div>
+      <div id="greeting" class="greeting">Welcome back</div>
+    </header>
+
+    <div class="search-container">
+      <label for="search-input" class="sr-only">Search</label>
+      <input type="text" id="search-input" placeholder="Search the web or type a URL..." autocomplete="off" />
+    </div>
+
+    <section class="module links-grid" aria-label="Quick links">
+      <a href="https://www.google.com" class="link-card" data-key="1" rel="noopener noreferrer" target="_blank">
+        <div class="icon" aria-hidden="true">G</div>
+        <span>Google</span>
+      </a>
+      <a href="https://www.youtube.com" class="link-card" data-key="2" rel="noopener noreferrer" target="_blank">
+        <div class="icon" aria-hidden="true">Y</div>
+        <span>YouTube</span>
+      </a>
+      <a href="https://github.com" class="link-card" data-key="3" rel="noopener noreferrer" target="_blank">
+        <div class="icon" aria-hidden="true">gh</div>
+        <span>GitHub</span>
+      </a>
+      <a href="https://reddit.com" class="link-card" data-key="4" rel="noopener noreferrer" target="_blank">
+        <div class="icon" aria-hidden="true">r/</div>
+        <span>Reddit</span>
+      </a>
+    </section>
+
+    <div class="footer" role="contentinfo">
+      <p>Browser Ready • <span id="date-display">Loading date...</span></p>
+      <p style="font-size:0.8rem; opacity:0.6; margin-top:6px;">
+        Shortcuts: <kbd>Alt+L</kbd> focus search • <kbd>Alt+1</kbd>-<kbd>Alt+4</kbd> open links
+      </p>
+    </div>
+  </main>
+
+  <script src="welcome.js" defer></script>
+</body>
+</html>

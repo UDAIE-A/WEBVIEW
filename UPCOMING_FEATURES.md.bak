@@ -1,0 +1,134 @@
+﻿# BrowserCore (WP8.1) â€“ Roadmap & Scoreboard
+
+Score: 56/100 (initial baseline)
+
+How this works
+- We track features as checklists. Mark [x] when implemented and raise the area score.
+- Keep area weights roughly even (20 areas Ã— 5 points = 100). Adjust judiciously if scope changes.
+- When you check something off, update the â€œCurrent Scoreâ€ line and optionally annotate the commit/date.
+
+Current Score Calculation (edit as features land)
+- HTML/DOM: 4/5
+- Forms: 3/5
+- Links/Nav/History: 4/5
+- Tables: 3/5
+- Images: 3/5
+- CSS Selectors & Cascade: 3.5/5
+- CSS Box Model & Typography: 3.5/5
+- CSS Backgrounds: 3/5
+- Media Queries: 3/5
+- Flexbox (subset): 2/5
+- CSS Grid: 0/5
+- Positioning & Transforms: 2.5/5
+- Animations & Transitions: 1/5
+- Text & Overflow: 3/5
+- Lists: 4/5
+- Storage & Cookies: 3.5/5
+- Networking: 4/5
+- JavaScript Runtime & DOM APIs: 2/5
+- Security & CORS: 1/5
+- Performance & Parallelism: 3/5
+
+Total: 56/100
+
+---
+
+## Upcoming (Prioritized)
+
+- [ ] Sticky table header fallback
+  - Pin first <thead>/<tr> into a fixed header inside a table wrapper; body rows scroll in a local ScrollViewer. Guard for tall tables only.
+- [ ] Boxâ€‘shadow approximation improvements
+  - Current faint overlay works; add radius and spread heuristics; limit to cheap shadows to avoid perf hits.
+- [ ] Textâ€‘shadow approximation (headings only)
+  - Render a single offset duplicate TextBlock behind heading; skip for paragraph text.
+- [ ] Background shorthand (multiâ€‘layer)
+  - Fully parse commaâ€‘separated background layers; choose the first layer with â€˜fixedâ€™ for the nonâ€‘scrolling brush.
+- [ ] Parallel @import expansion (bounded)
+  - Overlap inner @import fetch/parse under the same semaphore used for external CSS.
+- [ ] Preâ€‘parse CSS offâ€‘thread (selector tokenization cache)
+  - Tokenize selectors and cache specificity; merge back for cascade.
+- [ ] Table column sizing
+  - Respect <colgroup>/<col> width hints; proportional/specified px.
+- [ ] Position: sticky (targeted)
+  - Limited fallback for sticky nav bars using composition of ScrollViewer + transform.
+- [ ] Hyphenation / soft hyphens
+  - Basic support for &shy; and languageâ€‘agnostic hyphenation toggles.
+
+---
+
+## Missing vs. Chrome Mobile (Highâ€‘level)
+
+Rendering & Layout
+- [ ] CSS Grid (autoâ€‘placement, tracks, gaps, spans)
+- [ ] CSS Containment/Containâ€‘based perf hints
+- [ ] Shadow DOM / Web Components
+- [ ] CSS Filters and blend modes
+- [ ] True boxâ€‘shadow/textâ€‘shadow (blurred) and complex backgrounds
+- [ ] SVG advanced layout, filters, SMIL animation
+
+Styling & Motion
+- [ ] Full CSS Animations (keyframes) and Transitions (timing, delays)
+- [ ] Font feature settings (ligatures, kerning) and variable fonts
+
+Media & Graphics
+- [ ] <video>/<audio> tags, MSE/EME, advanced codecs
+- [ ] Canvas 2D complete; WebGL / WebGPU
+
+Networking & Platform
+- [ ] Service Workers, Cache Storage, Push
+- [ ] WebRTC / MediaDevices
+- [ ] Payment Request API
+- [ ] Clipboard (async), File System Access
+
+Security & Privacy
+- [ ] Robust CORS enforcement
+- [ ] Content Security Policy (CSP)
+- [ ] SameSite cookies; Mixedâ€‘content blocking
+
+JavaScript & DOM
+- [ ] Full ES5/ES6+ execution parity; JIT
+- [ ] MutationObserver parity; event capture nuances
+- [ ] Workers (Dedicated/Shared), Module scripts, import maps
+
+Accessibility
+- [ ] ARIA roles/states/events; accessible name/description computation
+
+---
+
+## Recently Landed (strike off as you go)
+
+- [x] Parallel CSS fetch & parse (bounded)  (adds perf without blowing memory)
+- [x] Media queries: min/maxâ€‘deviceâ€‘width, prefersâ€‘colorâ€‘scheme
+- [x] Lists: ol start, li value, type=A/a/I/i/1; ul disc/circle/square/none
+- [x] Tables: header styling + cell textâ€‘align
+- [x] Paragraph fidelity via RichTextBlock + wordâ€‘break/overflowâ€‘wrap mapping
+- [x] Fixed background simulation (html/body) with host brush callback
+
+---
+
+## How to Update
+
+1) Implement a checklist item.
+2) Change its [ ] to [x].
+3) Reâ€‘estimate its areaâ€™s points and update the â€œCurrent Score Calculationâ€.
+4) Update the top â€œScoreâ€ line (out of 100). Commit with a short note.
+
+Example
+- Implement sticky table header fallback
+  - Mark [x] in â€œUpcomingâ€ and add to â€œRecently Landedâ€.
+  - Raise â€œTablesâ€ from 3/5 â†’ 4/5.
+  - Score becomes 57/100. Update the first line accordingly.
+
+---
+
+## Notes on Multithreading
+
+- XAML element creation must run on the UI thread (WP8.1 constraint). We parallelize where safe:
+  - CSS network fetches (bounded concurrency)
+  - CSS parsing (bounded concurrency)
+  - @import expansion (planned) under the same gate
+  - Background preâ€‘tokenization/measuring (planned) with marshalâ€‘back to UI only to set properties
+
+Keep the semaphore limit conservative (4) on memoryâ€‘constrained devices.
+
+

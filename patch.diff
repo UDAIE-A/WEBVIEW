@@ -1,0 +1,62 @@
+*** Begin Patch
+*** Update File: WEBVIEW/Engine/JavaScriptEngine.cs
+@@
+-#if USE_ECMA_EXPERIMENTAL
+-        private JsInterpreter _exp;
+-        public bool UseExperimentalEcmaEngine { get; set; } = false;
+-#endif
++#if USE_ECMA_EXPERIMENTAL
++        private JsInterpreter _exp;
++        public bool UseExperimentalEcmaEngine { get; set; } = false;
++#endif
++        // Built-in Pratt/AST interpreter (always available)
++        private MiniJs.Engine _mini;
++        public bool UseMiniPrattEngine { get; set; } = true;
+@@
+-#if USE_ECMA_EXPERIMENTAL
+-            try { _exp = new JsInterpreter(); } catch { _exp = null; }
+-#endif
++#if USE_ECMA_EXPERIMENTAL
++            try { _exp = new JsInterpreter(); } catch { _exp = null; }
++#endif
++            try { _mini = new MiniJs.Engine(); } catch { _mini = null; }
+         }
+@@
+-#if USE_ECMA_EXPERIMENTAL
+-            // Try experimental interpreter as an optional path
+-            try
+-            {
+-                if (UseExperimentalEcmaEngine && _exp != null)
+-                {
+-                    var wrapped = "(function(){" + js + "})()";
+-                    var v = _exp.Execute(wrapped);
+-                    if (v.Type == JsValue.Kind.Boolean && v.Bool == false) return true;
+-                }
+-            }
+-            catch { /* fall back to JS-0 allowlist below */ }
+-#endif
++            // Try built-in Pratt/AST interpreter
++            try
++            {
++                if (UseMiniPrattEngine && _mini != null)
++                {
++                    var globals = MiniJs.Builtins.Create(this, _ctx);
++                    var result = _mini.Execute(js, globals);
++                    if (result.Type == MiniJs.JsType.Boolean && result.AsBoolean() == false) return true;
++                }
++            }
++            catch { /* fall back to other engines/JS-0 */ }
++#if USE_ECMA_EXPERIMENTAL
++            // Try experimental interpreter as an optional path
++            try
++            {
++                if (UseExperimentalEcmaEngine && _exp != null)
++                {
++                    var wrapped = "(function(){" + js + "})()";
++                    var v = _exp.Execute(wrapped);
++                    if (v.Type == JsValue.Kind.Boolean && v.Bool == false) return true;
++                }
++            }
++            catch { /* fall back to JS-0 allowlist below */ }
++#endif
+*** End Patch
