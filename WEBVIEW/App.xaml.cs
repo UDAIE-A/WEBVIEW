@@ -35,7 +35,10 @@ namespace WEBVIEW
         {
             this.InitializeComponent();
             this.Suspending += this.OnSuspending;
+            try { this.UnhandledException += App_UnhandledException; } catch { }
         }
+
+        // Remove custom InitializeComponent (XAML generates partial implementation)
 
         /// <summary>
         /// Invoked when the application is launched normally by the end user.  Other entry points
@@ -125,6 +128,23 @@ namespace WEBVIEW
 
             // TODO: Save application state and stop any background activity
             deferral.Complete();
+        }
+
+        private void App_UnhandledException(object sender, Windows.UI.Xaml.UnhandledExceptionEventArgs e)
+        {
+            try
+            {
+                e.Handled = true; // prevent debugger break on DEBUG builds
+                var msg = (e.Exception != null ? e.Exception.Message : e.Message) ?? "Unknown error";
+                System.Diagnostics.Debug.WriteLine("[App.UnhandledException] " + msg);
+
+                var mp = WEBVIEW.MainPage.Current;
+                if (mp != null)
+                {
+                    try { mp.ShowGlobalError(msg); } catch { }
+                }
+            }
+            catch { }
         }
     }
 }

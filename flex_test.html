@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        .container {
+            display: flex;
+            border: 1px solid black;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: #f0f0f0;
+        }
+        .item {
+            width: 50px;
+            height: 50px;
+            background: lightblue;
+            border: 1px solid blue;
+            margin: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .row { flex-direction: row; }
+        .column { flex-direction: column; }
+        .wrap { flex-wrap: wrap; width: 200px; }
+        .center { justify-content: center; }
+        .space-between { justify-content: space-between; }
+        .align-center { align-items: center; height: 100px; }
+        .align-end { align-items: flex-end; height: 100px; }
+    </style>
+</head>
+<body>
+    <h1>Flexbox Test</h1>
+
+    <h2>Row (Default)</h2>
+    <div class="container row">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+    </div>
+
+    <h2>Column</h2>
+    <div class="container column">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+    </div>
+
+    <h2>Wrap (Width 200px)</h2>
+    <div class="container row wrap">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+        <div class="item">5</div>
+    </div>
+
+    <h2>Justify Center</h2>
+    <div class="container row center">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+    </div>
+
+    <h2>Justify Space Between</h2>
+    <div class="container row space-between">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+    </div>
+
+    <h2>Align Items Center (Height 100px)</h2>
+    <div class="container row align-center">
+        <div class="item" style="height: 30px;">1</div>
+        <div class="item" style="height: 60px;">2</div>
+        <div class="item" style="height: 40px;">3</div>
+    </div>
+
+    <h2>Align Items Flex End (Height 100px)</h2>
+    <div class="container row align-end">
+        <div class="item" style="height: 30px;">1</div>
+        <div class="item" style="height: 60px;">2</div>
+        <div class="item" style="height: 40px;">3</div>
+    </div>
+</body>
+</html>

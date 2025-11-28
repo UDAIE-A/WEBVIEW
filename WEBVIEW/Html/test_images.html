@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Image Test</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            padding: 20px;
+            background-color: #f0f0f0;
+            color: #333;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        img {
+            max-width: 100%;
+            border: 1px solid #ccc;
+        }
+
+        .success {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Image Test</h1>
+    <p><a href="welcome.html">&larr; Back to Welcome</a></p>
+
+    <div class="card">
+        <h2>Local Image (ms-appx)</h2>
+        <p>Should show the app logo:</p>
+        <img src="ms-appx:///Assets/Logo.scale-240.png" alt="App Logo" width="150" />
+    </div>
+
+    <div class="card">
+        <h2>Remote Image (HTTPS)</h2>
+        <p>Should show a placeholder image (requires internet):</p>
+        <img src="https://via.placeholder.com/300x150.png?text=Remote+Image" alt="Remote Placeholder" />
+    </div>
+
+    <div class="card">
+        <h2>Missing Image (Alt Text)</h2>
+        <p>Should show alt text or broken image icon:</p>
+        <img src="nonexistent.png" alt="This image does not exist" />
+    </div>
+
+    <div class="card">
+        <h2>Verification</h2>
+        <p>If the local logo loads and the remote image loads (with internet), this test <span
+                class="success">PASSED</span>.</p>
+    </div>
+</body>
+
+</html>

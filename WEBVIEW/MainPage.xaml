@@ -1,4 +1,4 @@
-﻿<Page
+<Page
     x:Class="WEBVIEW.MainPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -8,28 +8,222 @@
     mc:Ignorable="d"
     Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
 
-    <WebView x:Name="WebViewControl"
-             HorizontalAlignment="Stretch"
-             VerticalAlignment="Stretch"
-             NavigationCompleted="Browser_NavigationCompleted" />
+    <Page.Resources>
+        <!-- Standard Button Style (Chrome-like) -->
+        <Style x:Key="BrowserButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#CCCCCC"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Width" Value="36"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="RootBorder" Background="{TemplateBinding Background}" CornerRadius="4">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal"/>
+                                    <VisualState x:Name="PointerOver">
+                                        <Storyboard>
+                                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="RootBorder" Storyboard.TargetProperty="Background">
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="#3D3D3D"/>
+                                            </ObjectAnimationUsingKeyFrames>
+                                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter" Storyboard.TargetProperty="Foreground">
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="White"/>
+                                            </ObjectAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Pressed">
+                                        <Storyboard>
+                                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="RootBorder" Storyboard.TargetProperty="Background">
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="#4D4D4D"/>
+                                            </ObjectAnimationUsingKeyFrames>
+                                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter" Storyboard.TargetProperty="Foreground">
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="White"/>
+                                            </ObjectAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Disabled">
+                                        <Storyboard>
+                                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter" Storyboard.TargetProperty="Foreground">
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="#666666"/>
+                                            </ObjectAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <ContentPresenter x:Name="ContentPresenter" Content="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
 
-    <Page.BottomAppBar>
-        <CommandBar>
-            <CommandBar.PrimaryCommands>
-                <AppBarButton
-                    x:Name="ForwardAppBarButton"
-                    x:Uid="ForwardAppBarButton"
-                    Click="ForwardAppBarButton_Click"
-                    Icon="Forward"
-                    Label="forward"/>
-            </CommandBar.PrimaryCommands>
-            <CommandBar.SecondaryCommands>
-                <AppBarButton
-                    x:Name="HomeAppBarButton"
-                    x:Uid="HomeAppBarButton"
-                    Click="HomeAppBarButton_Click"
-                    Label="home"/>
-            </CommandBar.SecondaryCommands>
-        </CommandBar>
-    </Page.BottomAppBar>
+        <!-- Omnibox Style (Address Bar) -->
+        <Style x:Key="OmniboxStyle" TargetType="TextBox">
+            <Setter Property="Background" Value="#1A1A1A"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#3E3E3E"/>
+            <Setter Property="Padding" Value="12,6,12,6"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="SelectionHighlightColor" Value="#FF0078D7"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="BorderElement" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="18">
+                            <Grid>
+                                <ScrollViewer x:Name="ContentElement" VerticalAlignment="Center" Margin="{TemplateBinding Padding}" IsTabStop="False" ZoomMode="Disabled"/>
+                                <TextBlock x:Name="PlaceholderTextContentPresenter" Text="{TemplateBinding PlaceholderText}" Foreground="#888888" VerticalAlignment="Center" Margin="{TemplateBinding Padding}" Visibility="Collapsed"/>
+                            </Grid>
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal"/>
+                                    <VisualState x:Name="PointerOver">
+                                        <Storyboard>
+                                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="BorderElement" Storyboard.TargetProperty="BorderBrush">
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="#555555"/>
+                                            </ObjectAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Focused">
+                                        <Storyboard>
+                                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="BorderElement" Storyboard.TargetProperty="BorderBrush">
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="#FF0078D7"/>
+                                            </ObjectAnimationUsingKeyFrames>
+                                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="BorderElement" Storyboard.TargetProperty="BorderThickness">
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="2"/>
+                                            </ObjectAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+
+    <Grid Background="#202020">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Toolbar -->
+            <RowDefinition Height="*"/>
+            <!-- Content -->
+            <RowDefinition Height="Auto"/>
+            <!-- Status Bar -->
+        </Grid.RowDefinitions>
+
+        <!-- Browser Toolbar -->
+        <Border Grid.Row="0" Background="#2D2D2D" BorderBrush="#000000" BorderThickness="0,0,0,1" Padding="4,2">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <!-- Address Bar & Settings -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- Nav Buttons -->
+                </Grid.RowDefinitions>
+
+                <!-- Address Bar (Omnibox) & Settings -->
+                <Grid Grid.Row="0" VerticalAlignment="Center" Margin="0,0,0,0" Height="39">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <!-- Go Button -->
+                        <ColumnDefinition Width="Auto"/>
+                        <!-- Settings Button -->
+                    </Grid.ColumnDefinitions>
+
+                    <TextBox x:Name="Omnibox" Style="{StaticResource OmniboxStyle}" PlaceholderText="Search Google or enter a URL" Margin="0,3,0,0">
+                        <TextBox.InputScope>
+                            <InputScope>
+                                <InputScope.Names>
+                                    <InputScopeName NameValue="Url"/>
+                                </InputScope.Names>
+                            </InputScope>
+                        </TextBox.InputScope>
+                    </TextBox>
+
+                    <Button x:Name="GoButton" Grid.Column="1" Style="{StaticResource BrowserButtonStyle}" Margin="4,0,0,0" ToolTipService.ToolTip="Go">
+                        <SymbolIcon Symbol="Go"/>
+                    </Button>
+
+                    <Button Grid.Column="2" Style="{StaticResource BrowserButtonStyle}" Margin="4,0,0,0" ToolTipService.ToolTip="Settings" Click="SettingsButton_Click">
+                        <SymbolIcon Symbol="Setting"/>
+                    </Button>
+                </Grid>
+
+                <!-- Navigation Controls -->
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Nav Buttons -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal">
+                        <Button x:Name="BackButton" Style="{StaticResource BrowserButtonStyle}" ToolTipService.ToolTip="Click to go back" Margin="0,0,4,-0.5" Height="28" Width="58">
+                            <SymbolIcon Symbol="Back"/>
+                        </Button>
+                        <Button x:Name="ForwardButton" Style="{StaticResource BrowserButtonStyle}" ToolTipService.ToolTip="Click to go forward" Margin="0,0,4,0">
+                            <SymbolIcon Symbol="Forward"/>
+                        </Button>
+                        <Button x:Name="ReloadButton" Style="{StaticResource BrowserButtonStyle}" ToolTipService.ToolTip="Reload page" Margin="0,0,0,-0.5" Width="87" Height="58">
+                            <SymbolIcon Symbol="Refresh"/>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- Web Content Area -->
+        <Grid Grid.Row="1" x:Name="ContentArea" Background="White">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" CacheMode="BitmapCache">
+                <StackPanel x:Name="ContentHost"/>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- Loading Overlay -->
+        <Grid x:Name="LoadingOverlay" Grid.Row="1" Background="#AA000000" Visibility="Collapsed">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <ProgressRing x:Name="LoadingRing" Width="48" Height="48" Foreground="White" IsActive="False" Margin="0,0,0,12"/>
+                <TextBlock x:Name="OverlayStatusText" Text="Loading..." Foreground="White" FontSize="14" HorizontalAlignment="Center" Opacity="0.9"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Error Overlay -->
+        <Grid x:Name="ErrorOverlay" Grid.RowSpan="3" Background="#CC202020" Visibility="Collapsed">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="400">
+                <SymbolIcon Symbol="Important" Foreground="#FF5555" Width="48" Height="48" Margin="0,0,0,16"/>
+                <TextBlock Text="Aw, Snap!" Foreground="White" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                <TextBlock x:Name="ErrorOverlayMessage" Foreground="#CCCCCC" FontSize="14" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" Margin="0,0,0,24"/>
+                <Button x:Name="ErrorOverlayClose" Content="Dismiss" Style="{StaticResource BrowserButtonStyle}" Width="100" Background="#333333" BorderThickness="1" BorderBrush="#555555" Click="ErrorOverlayClose_Click"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Settings Overlay -->
+        <Grid x:Name="SettingsOverlay" Grid.RowSpan="3" Background="#E6000000" Visibility="Collapsed">
+            <Border Background="#2D2D2D" Width="300" VerticalAlignment="Center" HorizontalAlignment="Center" CornerRadius="8" Padding="16">
+                <StackPanel>
+                    <TextBlock Text="Settings" FontSize="20" FontWeight="Bold" Foreground="White" Margin="0,0,0,16"/>
+                    
+                    <ToggleSwitch x:Name="JsToggle" Header="Enable JavaScript" IsOn="True" Foreground="White" Margin="0,0,0,12" Toggled="JsToggle_Toggled"/>
+                    
+                    <ToggleSwitch x:Name="GpuToggle" Header="Hardware Acceleration" IsOn="False" Foreground="White" Margin="0,0,0,12" Toggled="GpuToggle_Toggled"/>
+                    
+                    <Button x:Name="ClearCacheButton" Content="Clear Cache" HorizontalAlignment="Stretch" Margin="0,0,0,12" Click="ClearCacheButton_Click"/>
+                    
+                    <Button x:Name="CloseSettingsButton" Content="Close" HorizontalAlignment="Stretch" Click="CloseSettingsButton_Click"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Status Bar -->
+        <Border Grid.Row="2" Background="#2D2D2D" Padding="8,4" BorderBrush="#3E3E3E" BorderThickness="0,1,0,0">
+            <TextBlock x:Name="StatusText" Foreground="#AAAAAA" FontSize="11" TextTrimming="CharacterEllipsis"/>
+        </Border>
+
+    </Grid>
 </Page>

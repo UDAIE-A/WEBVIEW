@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1"
+    />
+    <title>Mobile-First HTML Test Suite</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #0b1220;
+        color: #e6eef6;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      .wrap {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 10px;
+      }
+
+      header {
+        margin-bottom: 20px;
+        border-bottom: 1px solid #333;
+        padding-bottom: 10px;
+      }
+
+      h1 {
+        font-size: 24px;
+        margin: 0;
+        color: #60a5fa;
+      }
+
+      p {
+        margin: 5px 0;
+        color: #9aa4b2;
+      }
+
+      .card {
+        background-color: #071426;
+        border: 1px solid #1e293b;
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 15px;
+      }
+
+      h2 {
+        font-size: 18px;
+        margin-top: 0;
+        margin-bottom: 10px;
+        color: #e6eef6;
+        border-bottom: 1px solid #1e293b;
+        padding-bottom: 5px;
+      }
+
+      .large-btn {
+        display: block;
+        width: 100%;
+        padding: 12px;
+        background-color: #60a5fa;
+        color: #0b1220;
+        text-align: center;
+        text-decoration: none;
+        font-weight: bold;
+        border-radius: 6px;
+        margin-bottom: 10px;
+        box-sizing: border-box;
+      }
+
+      .secondary-btn {
+        display: block;
+        width: 100%;
+        padding: 10px;
+        background-color: #334155;
+        color: #e6eef6;
+        text-align: center;
+        text-decoration: none;
+        border-radius: 6px;
+        margin-bottom: 8px;
+        box-sizing: border-box;
+      }
+
+      .checklist-item {
+        display: block;
+        padding: 10px;
+        background-color: #1e293b;
+        margin-bottom: 8px;
+        border-radius: 6px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 5px;
+        color: #e6eef6;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="tel"],
+      select {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+        background-color: #0b1220;
+        border: 1px solid #334155;
+        color: #e6eef6;
+        border-radius: 4px;
+        box-sizing: border-box;
+      }
+
+      button {
+        padding: 10px 20px;
+        background-color: #60a5fa;
+        color: #0b1220;
+        border: none;
+        border-radius: 4px;
+        font-weight: bold;
+        font-size: 16px;
+      }
+
+      img {
+        max-width: 100%;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>Mobile-First HTML Test Suite</h1>
+        <p>No-JS test harness for on-device QA.</p>
+      </header>
+
+      <!-- Quick Actions -->
+      <div class="card">
+        <h2>Quick Actions</h2>
+        <p>Use the checklist below for testing.</p>
+        <a class="large-btn" href="#checklist">Go to Checklist</a>
+      </div>
+
+      <!-- Testing Links -->
+      <div class="card">
+        <h2>Testing Links</h2>
+        <p>Internal test pages:</p>
+        <a class="large-btn" href="test_rendering.html"
+          >Rendering Test Suite (All)</a
+        >
+        <a class="secondary-btn" href="test_typography.html">Typography Test</a>
+        <a class="secondary-btn" href="test_images.html">Images Test</a>
+        <a class="secondary-btn" href="test_boxmodel.html">Box Model Test</a>
+        <a class="secondary-btn" href="test_forms.html">Forms Test</a>
+        <a class="secondary-btn" href="test_tables.html">Tables Test</a>
+      </div>
+
+      <!-- Checklist -->
+      <div class="card" id="checklist">
+        <h2>Mobile QA Checklist</h2>
+        <div class="checklist-item">
+          <label><input type="checkbox" /> Title present & descriptive</label>
+        </div>
+        <div class="checklist-item">
+          <label><input type="checkbox" /> Meta description exists</label>
+        </div>
+        <div class="checklist-item">
+          <label><input type="checkbox" /> Viewport works</label>
+        </div>
+        <div class="checklist-item">
+          <label><input type="checkbox" /> Images have alt text</label>
+        </div>
+        <div class="checklist-item">
+          <label><input type="checkbox" /> Forms validate</label>
+        </div>
+        <div class="checklist-item">
+          <label><input type="checkbox" /> Tap targets large enough</label>
+        </div>
+      </div>
+
+      <!-- Forms -->
+      <div class="card">
+        <h2>Forms</h2>
+        <form>
+          <label>Full Name</label>
+          <input type="text" placeholder="John Doe" />
+
+          <label>Email</label>
+          <input type="email" placeholder="john@example.com" />
+
+          <label>Country</label>
+          <select>
+            <option>Select Country</option>
+            <option>USA</option>
+            <option>India</option>
+            <option>UK</option>
+          </select>
+
+          <button type="button">Submit</button>
+        </form>
+      </div>
+
+      <!-- JavaScript Tests -->
+      <div class="card">
+        <h2>JavaScript Tests</h2>
+        <p>Test the new JS Engine capabilities.</p>
+        <button type="button" onclick="runTests()">Run JS Tests</button>
+        <div
+          id="test-status"
+          style="margin-top: 10px; font-family: monospace; color: #fbbf24"
+        ></div>
+
+        <p>Canvas Output:</p>
+        <canvas
+          id="testCanvas"
+          width="200"
+          height="100"
+          style="border: 1px solid #334155; background: #000"
+        ></canvas>
+      </div>
+
+      <script>
+        function log(msg) {
+          var el = document.getElementById("test-status");
+          if (el) {
+            el.innerText += msg + "\n";
+          }
+          try {
+            if (typeof console !== "undefined" && console && console.log) {
+              console.log(msg);
+            }
+          } catch (e) {}
+        }
+
+        function runTests() {
+          var status = document.getElementById("test-status");
+          if (status) status.innerText = "Running tests...\n";
+
+          // Test 1: Canvas (defensive)
+          try {
+            log("Testing Canvas...");
+            var c = document.getElementById("testCanvas");
+            var ctx = c && c.getContext ? c.getContext("2d") : null;
+            if (ctx && ctx.fillRect) {
+              ctx.fillStyle = "#ef4444"; // Red
+              ctx.fillRect(10, 10, 50, 50);
+              if (ctx.fillText) {
+                ctx.fillStyle = "#3b82f6"; // Blue
+                ctx.fillText("Hello", 70, 40);
+              }
+              log("PASS: Canvas drawing commands executed.");
+            } else {
+              log("SKIP: Canvas 2D context not available.");
+            }
+          } catch (e) {
+            log("FAIL: Canvas error - " + e.message);
+          }
+
+          // Test 2: Audio (defensive)
+          try {
+            log("Testing Audio...");
+            if (typeof Audio === "function") {
+              var a = new Audio("ms-appx:///External/test.mp3");
+              log("Audio object created.");
+              if (a && typeof a.play === "function") {
+                try {
+                  a.play();
+                  log("PASS: Audio.play() invoked (may be muted by platform).");
+                } catch (e2) {
+                  log("WARN: Audio.play() threw - " + e2.message);
+                }
+              } else {
+                log("SKIP: Audio.play() not available.");
+              }
+            } else {
+              log("SKIP: Audio constructor not available.");
+            }
+          } catch (e) {
+            log("FAIL: Audio error - " + e.message);
+          }
+
+          // Test 3: Fetch/XHR (defensive)
+          log("Testing Fetch/XHR...");
+          if (typeof fetch !== "undefined") {
+            fetch("https://jsonplaceholder.typicode.com/todos/1")
+              .then(function (res) {
+                log("Fetch response status: " + res.status);
+                if (res.json) return res.json();
+                return null;
+              })
+              .then(function (data) {
+                if (data) {
+                  log("PASS: Fetch data received: " + (data.id === 1));
+                } else {
+                  log("WARN: Fetch returned no JSON body.");
+                }
+              })
+              .catch(function (err) {
+                log("FAIL: Fetch error - " + err.message);
+              });
+          } else if (typeof XMLHttpRequest !== "undefined") {
+            try {
+              var xhr = new XMLHttpRequest();
+              xhr.open("GET", "https://jsonplaceholder.typicode.com/todos/1", true);
+              xhr.onreadystatechange = function () {
+                if (xhr.readyState === 4) {
+                  log("XHR status: " + xhr.status);
+                  if (xhr.status === 200) {
+                    log("PASS: XHR completed with 200.");
+                  } else {
+                    log("FAIL: XHR completed with status " + xhr.status);
+                  }
+                }
+              };
+              xhr.send();
+              log("XHR request sent.");
+            } catch (e) {
+              log("FAIL: XHR error - " + e.message);
+            }
+          } else {
+            log("SKIP: Neither fetch nor XHR is available.");
+          }
+
+
+          // Test 4: History API
+          try {
+             log("Testing History API...");
+             if (history && history.pushState) {
+                var stateObj = { foo: "bar" };
+                history.pushState(stateObj, "page 2", "#bar");
+                log("PASS: history.pushState called.");
+                
+                var popFired = false;
+                window.onpopstate = function(e) {
+                    popFired = true;
+                    log("PASS: window.onpopstate fired. State: " + (e.state ? JSON.stringify(e.state) : "null"));
+                };
+                
+                setTimeout(function() {
+                    history.back();
+                    setTimeout(function() {
+                        if (!popFired) log("WARN: onpopstate did not fire after history.back()");
+                    }, 500);
+                }, 500);
+             } else {
+                log("SKIP: history.pushState not available.");
+             }
+             
+             var hashFired = false;
+             window.onhashchange = function() {
+                hashFired = true;
+                log("PASS: window.onhashchange fired.");
+             };
+             setTimeout(function() {
+                location.hash = "#testHash";
+                setTimeout(function() {
+                    if (!hashFired) log("WARN: onhashchange did not fire after hash change");
+                }, 500);
+             }, 1500);
+
+          } catch(e) {
+             log("FAIL: History API error - " + e.message);
+          }
+        }
+      </script>
+
+      <!-- Sticky Positioning Test -->
+      <div class="card" style="height: 200px; overflow-y: scroll; position: relative;">
+        <h2>Sticky Test</h2>
+        <div style="background: #334155; padding: 10px; position: sticky; top: 0; z-index: 10;">
+            I should stick to the top!
+        </div>
+        <p>Scroll me...</p>
+        <p>Content 1</p>
+        <p>Content 2</p>
+        <p>Content 3</p>
+        <p>Content 4</p>
+        <p>Content 5</p>
+        <p>Content 6</p>
+        <p>Content 7</p>
+        <p>Content 8</p>
+        <p>Content 9</p>
+        <p>Content 10</p>
+      </div>
+
+      <!-- Media -->
+      <div class="card">
+        <h2>Media</h2>
+        <p>Local Image (ms-appx):</p>
+        <img
+          src="ms-appx:///Assets/Logo.scale-240.png"
+          alt="App Logo"
+          style="width: 100px"
+        />
+
+        <p>SVG Data URI:</p>
+        <img
+          src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100%25' height='100%25' fill='%2360a5fa'/%3E%3C/svg%3E"
+          alt="SVG Box"
+        />
+      </div>
+
+      <!-- CSS Pseudo-Class Selectors Test -->
+      <div class="card">
+        <h2>CSS Pseudo-Class Selectors</h2>
+        <p style="margin-bottom: 20px;">Testing :nth-child(), :nth-of-type(), and :only-child selectors</p>
+        
+        <style>
+          .nth-test {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+          }
+          
+          .nth-test li {
+            padding: 12px;
+            margin: 3px 0;
+            border-left: 4px solid transparent;
+          }
+          
+          .nth-test li:nth-child(odd) {
+            background-color: #3730a3;
+            border-left-color: #6366f1;
+          }
+          
+          .nth-test li:nth-child(even) {
+            background-color: #1e293b;
+            border-left-color: #334155;
+          }
+          
+          .nth-test li:first-child {
+            font-weight: bold;
+            color: #60a5fa;
+            border-left-color: #60a5fa;
+          }
+          
+          .nth-test li:last-child {
+            font-style: italic;
+            color: #fbbf24;
+            border-left-color: #fbbf24;
+          }
+          
+          .type-test p {
+            margin: 8px 0;
+            padding: 8px;
+            background-color: #1e293b;
+          }
+          
+          .type-test p:nth-of-type(2) {
+            color: #10b981;
+            font-weight: bold;
+            background-color: #0f766e;
+            border: 2px solid #10b981;
+          }
+          
+          .type-test div {
+            margin: 8px 0;
+            padding: 8px;
+            background-color: #1e293b;
+          }
+          
+          .type-test div:first-of-type {
+            border: 3px solid #ef4444;
+            background-color: #7f1d1d;
+          }
+          
+          .type-test div:last-of-type {
+            border: 3px solid #3b82f6;
+            background-color: #1e3a8a;
+          }
+          
+          .only-test span:only-child {
+            background-color: #f59e0b;
+            padding: 5px 12px;
+            border-radius: 4px;
+            color: #1c1917;
+            font-weight: bold;
+          }
+          
+          .only-test > div {
+            margin: 8px 0;
+            padding: 8px;
+            background-color: #1e293b;
+          }
+        </style>
+        
+        <h3 style="font-size: 14px; margin: 15px 0 10px 0; color: #60a5fa;">Test 1: :nth-child(odd/even)</h3>
+        <ul class="nth-test">
+          <li>✓ Item 1: ODD + FIRST (blue bold, indigo bg)</li>
+          <li>✓ Item 2: EVEN (dark grey bg)</li>
+          <li>✓ Item 3: ODD (indigo bg)</li>
+          <li>✓ Item 4: EVEN + LAST (dark grey bg, gold italic)</li>
+        </ul>
+        
+        <h3 style="font-size: 14px; margin: 15px 0 10px 0; color: #10b981;">Test 2: :nth-of-type()</h3>
+        <div class="type-test">
+          <p>First paragraph (dark bg)</p>
+          <p>✓ Second paragraph :nth-of-type(2) - GREEN BOLD</p>
+          <div>✓ First div :first-of-type - RED BORDER</div>
+          <p>Third paragraph (dark bg)</p>
+          <div>✓ Second div :last-of-type - BLUE BORDER</div>
+        </div>
+        
+        <h3 style="font-size: 14px; margin: 15px 0 10px 0; color: #f59e0b;">Test 3: :only-child</h3>
+        <div class="only-test">
+          <div><span>✓ I am only-child - ORANGE BG</span></div>
+          <div><span>Not only (has sibling) </span><span>Not only (has sibling)</span></div>
+        </div>
+      </div>
+
+      <!-- Aspect-Ratio Test -->
+      <div class="card">
+        <h2>Aspect-Ratio Property</h2>
+        <p>Testing aspect-ratio: 16/9 and aspect-ratio: 1</p>
+        
+        <style>
+          .aspect-16-9 {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background-color: #667eea;
+            border: 3px solid #764ba2;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 10px;
+          }
+          
+          .aspect-square {
+            width: 150px;
+            aspect-ratio: 1;
+            background-color: #f093fb;
+            border: 3px solid #f5576c;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            margin: 0 auto;
+          }
+        </style>
+             };
+             setTimeout(function() {
+                location.hash = "#testHash";
+                setTimeout(function() {
+                    if (!hashFired) log("WARN: onhashchange did not fire after hash change");
+                }, 500);
+             }, 1500);
+
+          } catch(e) {
+             log("FAIL: History API error - " + e.message);
+          }
+        }
+      </script>
+
+      <!-- Sticky Positioning Test -->
+      <div class="card" style="height: 200px; overflow-y: scroll; position: relative;">
+        <h2>Sticky Test</h2>
+        <div style="background: #334155; padding: 10px; position: sticky; top: 0; z-index: 10;">
+            I should stick to the top!
+        </div>
+        <p>Scroll me...</p>
+        <p>Content 1</p>
+        <p>Content 2</p>
+        <p>Content 3</p>
+        <p>Content 4</p>
+        <p>Content 5</p>
+        <p>Content 6</p>
+        <p>Content 7</p>
+        <p>Content 8</p>
+        <p>Content 9</p>
+        <p>Content 10</p>
+      </div>
+
+      <!-- Media -->
+      <div class="card">
+        <h2>Media</h2>
+        <p>Local Image (ms-appx):</p>
+        <img
+          src="ms-appx:///Assets/Logo.scale-240.png"
+          alt="App Logo"
+          style="width: 100px"
+        />
+
+        <p>SVG Data URI:</p>
+        <img
+          src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100%25' height='100%25' fill='%2360a5fa'/%3E%3C/svg%3E"
+          alt="SVG Box"
+        />
+      </div>
+
+      <!-- CSS Pseudo-Class Selectors Test -->
+      <div class="card">
+        <h2>CSS Pseudo-Class Selectors</h2>
+        <p style="margin-bottom: 20px;">Testing :nth-child(), :nth-of-type(), and :only-child selectors</p>
+        
+        <style>
+          .nth-test {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+          }
+          
+          .nth-test li {
+            padding: 12px;
+            margin: 3px 0;
+            border-left: 4px solid transparent;
+          }
+          
+          .nth-test li:nth-child(odd) {
+            background-color: #3730a3;
+            border-left-color: #6366f1;
+          }
+          
+          .nth-test li:nth-child(even) {
+            background-color: #1e293b;
+            border-left-color: #334155;
+          }
+          
+          .nth-test li:first-child {
+            font-weight: bold;
+            color: #60a5fa;
+            border-left-color: #60a5fa;
+          }
+          
+          .nth-test li:last-child {
+            font-style: italic;
+            color: #fbbf24;
+            border-left-color: #fbbf24;
+          }
+          
+          .type-test p {
+            margin: 8px 0;
+            padding: 8px;
+            background-color: #1e293b;
+          }
+          
+          .type-test p:nth-of-type(2) {
+            color: #10b981;
+            font-weight: bold;
+            background-color: #0f766e;
+            border: 2px solid #10b981;
+          }
+          
+          .type-test div {
+            margin: 8px 0;
+            padding: 8px;
+            background-color: #1e293b;
+          }
+          
+          .type-test div:first-of-type {
+            border: 3px solid #ef4444;
+            background-color: #7f1d1d;
+          }
+          
+          .type-test div:last-of-type {
+            border: 3px solid #3b82f6;
+            background-color: #1e3a8a;
+          }
+          
+          .only-test span:only-child {
+            background-color: #f59e0b;
+            padding: 5px 12px;
+            border-radius: 4px;
+            color: #1c1917;
+            font-weight: bold;
+          }
+          
+          .only-test > div {
+            margin: 8px 0;
+            padding: 8px;
+            background-color: #1e293b;
+          }
+        </style>
+        
+        <h3 style="font-size: 14px; margin: 15px 0 10px 0; color: #60a5fa;">Test 1: :nth-child(odd/even)</h3>
+        <ul class="nth-test">
+          <li>✓ Item 1: ODD + FIRST (blue bold, indigo bg)</li>
+          <li>✓ Item 2: EVEN (dark grey bg)</li>
+          <li>✓ Item 3: ODD (indigo bg)</li>
+          <li>✓ Item 4: EVEN + LAST (dark grey bg, gold italic)</li>
+        </ul>
+        
+        <h3 style="font-size: 14px; margin: 15px 0 10px 0; color: #10b981;">Test 2: :nth-of-type()</h3>
+        <div class="type-test">
+          <p>First paragraph (dark bg)</p>
+          <p>✓ Second paragraph :nth-of-type(2) - GREEN BOLD</p>
+          <div>✓ First div :first-of-type - RED BORDER</div>
+          <p>Third paragraph (dark bg)</p>
+          <div>✓ Second div :last-of-type - BLUE BORDER</div>
+        </div>
+        
+        <h3 style="font-size: 14px; margin: 15px 0 10px 0; color: #f59e0b;">Test 3: :only-child</h3>
+        <div class="only-test">
+          <div><span>✓ I am only-child - ORANGE BG</span></div>
+          <div><span>Not only (has sibling) </span><span>Not only (has sibling)</span></div>
+        </div>
+      </div>
+
+      <!-- Aspect-Ratio Test -->
+      <div class="card">
+        <h2>Aspect-Ratio Property</h2>
+        <p>Testing aspect-ratio: 16/9 and aspect-ratio: 1</p>
+        
+        <style>
+          .aspect-16-9 {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background-color: #667eea;
+            border: 3px solid #764ba2;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 10px;
+          }
+          
+          .aspect-square {
+            width: 150px;
+            aspect-ratio: 1;
+            background-color: #f093fb;
+            border: 3px solid #f5576c;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            margin: 0 auto;
+          }
+        </style>
+        
+        <div class="aspect-16-9">16:9 Aspect Ratio Box</div>
+        <div class="aspect-square">1:1 Square</div>
+      </div>
+
+      <!-- Reverse Nth Selectors Test -->
+      <div class="card">
+        <h2>Reverse Nth Selectors</h2>
+        <p style="margin-bottom: 15px;">Testing :nth-last-child() and :nth-last-of-type()</p>
+        
+        <style>
+          .reverse-test {
+            list-style: none;
+            padding: 0;
+          }
+          
+          .reverse-test li {
+            padding: 12px;
+            margin: 5px 0;
+            background-color: #1e293b;
+            color: #cbd5e1;
+            border-left: 4px solid #334155;
+          }
+          
+          .reverse-test li:nth-last-child(2) {
+            background-color: #5b21b6;
+            color: #fde68a;
+            font-weight: bold;
+            border-left-color: #a78bfa;
+            font-size: 15px;
+          }
+          
+          .reverse-type p {
+            padding: 10px;
+            margin: 5px 0;
+            background-color: #1e293b;
+            color: #cbd5e1;
+          }
+          
+          .reverse-type p:nth-last-of-type(1) {
+            background-color: #831843;
+            color: #fce7f3;
+            border: 3px solid #ec4899;
+            font-weight: bold;
+          }
+        </style>
+        
+        <h3 style="font-size: 14px; color: #a78bfa; margin: 10px 0;">:nth-last-child(2)</h3>
+        <ul class="reverse-test">
+          <li>Item 1</li>
+          <li>Item 2</li>
+          <li>✓ Item 3 - 2nd from last (PURPLE + GOLD)</li>
+          <li>Item 4 - last</li>
+        </ul>
+        
+        <h3 style="font-size: 14px; color: #f472b6; margin: 15px 0 10px 0;">:nth-last-of-type(1)</h3>
+        <div class="reverse-type">
+          <p>First paragraph</p>
+          <p>Second paragraph</p>
+          <p>✓ Last paragraph - PINK BORDER + DARK BG</p>
+        </div>
+      </div>
+
+      <!-- Opacity Test -->
+      <div class="card">
+        <h2>Opacity Property</h2>
+        <p style="margin-bottom: 15px;">Testing opacity values from 0.25 to 1.0</p>
+        
+        <style>
+          .opacity-demo {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+          }
+          
+          .opacity-box {
+            width: 80px;
+            height: 80px;
+            background-color: #3b82f6;
+            border: 2px solid #1e40af;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+          }
+          
+          .op-25 { opacity: 0.25; }
+          .op-50 { opacity: 0.5; }
+          .op-75 { opacity: 0.75; }
+          .op-100 { opacity: 1.0; }
+        </style>
+        
+        <div class="opacity-demo">
+          <div class="opacity-box op-25">0.25</div>
+          <div class="opacity-box op-50">0.5</div>
+          <div class="opacity-box op-75">0.75</div>
+          <div class="opacity-box op-100">1.0</div>
+        </div>
+      </div>
+
+      <!-- Space-Evenly Flexbox Test -->
+      <div class="card">
+        <h2>Flexbox: space-evenly</h2>
+        <p style="margin-bottom: 15px;">Comparing space-between vs space-evenly</p>
+        
+        <style>
+          .flex-demo {
+            border: 2px solid #374151;
+            border-radius: 8px;
+            padding: 10px;
+            margin: 10px 0;
+          }
+          
+          .flex-between {
+            display: flex;
+            justify-content: space-between;
+          }
+          
+          .flex-evenly {
+            display: flex;
+            justify-content: space-evenly;
+          }
+          
+          .flex-item {
+            width: 60px;
+            height: 60px;
+            background-color: #10b981;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+          }
+        </style>
+        
+        <h3 style="font-size: 14px; margin: 10px 0;">space-between</h3>
+        <div class="flex-demo flex-between">
+          <div class="flex-item">1</div>
+          <div class="flex-item">2</div>
+          <div class="flex-item">3</div>
+        </div>
+        
+        <h3 style="font-size: 14px; margin: 15px 0 10px 0;">space-evenly</h3>
+        <div class="flex-demo flex-evenly">
+          <div class="flex-item">1</div>
+          <div class="flex-item">2</div>
+          <div class="flex-item">3</div>
+        </div>
+      </div>
+
+      <!-- List Rendering Test -->
+      <div class="card">
+        <h2>List Rendering Test</h2>
+        <p>Vertical list with no bullets (should stack vertically):</p>
+        <ul style="list-style: none; padding: 0;">
+          <li>Item 1</li>
+          <li>Item 2</li>
+          <li>Item 3</li>
+        </ul>
+        <p>Horizontal list (inline-block):</p>
+        <ul style="list-style: none; padding: 0;">
+          <li style="display: inline-block; margin-right: 10px;">Item A</li>
+          <li style="display: inline-block; margin-right: 10px;">Item B</li>
+          <li style="display: inline-block;">Item C</li>
+        </ul>
+      </div>
+
+      <footer>
+        <p style="text-align: center; font-size: 12px">
+          Mobile-only test suite.
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>
